@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+
+# The CI pipeline rewrites this block after every successful build on main,
+# pinning the exact image digest it scanned and signed. ArgoCD then syncs it.
+images:
+  - name: devops-agent
+    newName: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/devops-agent # <- terraform output ecr_repository_url
+    newTag: initial

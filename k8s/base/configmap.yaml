@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: devops-agent
+  namespace: devops-agent
+data:
+  GEMINI_MODEL: "gemini-3.5-flash"
+  # Keep this list in sync with the RoleBindings in rbac.yaml.
+  ALLOWED_NAMESPACES: "default,devops-agent"
+  MAX_LOG_LINES: "100"
+  MAX_TOOL_CALLS: "8"
+  LOG_LEVEL: "INFO"

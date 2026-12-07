@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: devops-agent
+  namespace: devops-agent
+---
+# Read-only permissions. Defined once as a ClusterRole, but granted only inside
+# specific namespaces through RoleBindings below (least privilege).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: devops-agent-readonly
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list"]
+---
+# One RoleBinding per namespace in ALLOWED_NAMESPACES (see configmap.yaml).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: devops-agent-readonly
+  namespace: devops-agent
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: devops-agent-readonly
+subjects:
+  - kind: ServiceAccount
+    name: devops-agent
+    namespace: devops-agent
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: devops-agent-readonly
+  namespace: default
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: devops-agent-readonly
+subjects:
+  - kind: ServiceAccount
+    name: devops-agent
+    namespace: devops-agent

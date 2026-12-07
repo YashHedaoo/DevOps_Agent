@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+github_repo = "your-github-user/devops-agent"
+
+# Your public IP, from `curl -s https://checkip.amazonaws.com`
+cluster_endpoint_public_access_cidrs = ["203.0.113.10/32"]
+
+# Set to false if this AWS account already has a GitHub OIDC provider.
+create_github_oidc_provider = true

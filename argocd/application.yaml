@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: devops-agent
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR_GITHUB_USER/devops-agent.git # <- change me
+    targetRevision: main
+    path: k8s/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: devops-agent
+  syncPolicy:
+    automated:
+      prune: true # delete resources that were removed from git
+      selfHeal: true # undo manual kubectl changes (git is the source of truth)
+    syncOptions:
+      - ServerSideApply=true

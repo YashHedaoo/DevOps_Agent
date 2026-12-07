@@ -1,0 +1,5 @@
+# Accepted findings. Every line needs a reason and should be reviewed regularly.
+# Format: <check ID>  # reason
+#
+# Example (EKS public endpoint, limited to my IP via cluster_endpoint_public_access_cidrs):
+# AVD-AWS-0040

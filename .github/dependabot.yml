@@ -1,0 +1,16 @@
+# Keeps dependencies, base images and pinned action SHAs up to date with weekly PRs.
+# Each PR goes through the full security pipeline before you merge it.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: terraform
+    directory: /terraform
+    schedule: { interval: weekly }

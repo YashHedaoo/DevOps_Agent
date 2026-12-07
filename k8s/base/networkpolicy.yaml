@@ -1,0 +1,40 @@
+# Default deny for the namespace, then allow only what the agent needs.
+# Enforced by the VPC CNI (enableNetworkPolicy=true in terraform/eks.tf).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: devops-agent
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: devops-agent
+  namespace: devops-agent
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: devops-agent
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - ports:
+        - port: 8000
+          protocol: TCP
+  egress:
+    # DNS
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+    # HTTPS: Gemini API and the Kubernetes API server
+    - ports:
+        - port: 443
+          protocol: TCP
